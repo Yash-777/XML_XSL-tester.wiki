@@ -1,5 +1,15 @@
 Welcome to the XSL-tester wiki!
 
+XSL Concat String: https://stackoverflow.com/questions/10395488/how-to-concat-a-string-to-xslvalue-of-select
+
+```xml
+<img>
+  <xsl:attribute name="src"> <xsl:value-of select="concat(//your/xquery/path,'vmLogo.gif')"/>  </xsl:attribute>
+</img>
+
+<img src="{concat(//your/xquery/path,'vmLogo.gif')}" />
+```
+
 String Replace on Mactch and concat:
 
 ```xml
