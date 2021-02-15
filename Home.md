@@ -122,3 +122,38 @@ boolean starts-with(string, string)
 </EmployeeMain>
 </xsl:template>
 ```
+
+> [Check string condition and replace the value](http://xsltransform.net/jyptUtU)
+
+```xml
+<!-- XML -->
+<Employee>
+ <ver><id>8505_ CODE)</id><version>1</version></ver>
+ <ver><id>8505_2</id><version>2</version></ver>
+</Employee>
+
+<!-- XML Transformed -->
+   <version><code>8505_1</code></version>
+   <version><code>8505_2</code></version>
+</EmployeeMain>
+
+<!-- XSL -->
+<xsl:template match="Employee">
+<EmployeeMain>
+  <xsl:apply-templates select="ver" />
+</EmployeeMain>
+</xsl:template>
+<xsl:template match="ver">
+<version>
+<xsl:variable name="versionCode" select="version/text()" />
+  <xsl:choose>
+    <xsl:when test="(substring-after(id/text(),'_')) = ' CODE)'">
+      <code> <xsl:value-of select="concat(substring-before(id/text(),'_'), concat('_', $versionCode))" /> </code>
+    </xsl:when>
+    <xsl:otherwise>
+      <code> <xsl:value-of select="id/text()" /> </code>
+    </xsl:otherwise>
+  </xsl:choose>
+</version>
+</xsl:template>
+```
