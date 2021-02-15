@@ -1,3 +1,5 @@
+#### [XSLT Transformations](https://docs.microsoft.com/en-us/dotnet/standard/data/xml/xslt-transformations)
+
 > XSL Template
 
 ```xml
@@ -158,3 +160,74 @@ boolean starts-with(string, string)
 </version>
 </xsl:template>
 ```
+
+> regular Expression with replace funciton [post](https://stackoverflow.com/a/31007215/5081877)
+
+```xml
+<!-- Input --> <t>a_35345_0_234_345_666_888</t>
+<!-- output --><t>a_234_0_234_345_666_888</t>
+
+<xsl:template match="/">
+    <t><xsl:value-of select='replace(., "(.*?)_\d+(.*)", "$1_234$2")'/></t>
+</xsl:template>
+
+<!-- Input --> <t>20210216_A01_8591824038505_ CODE)</t>
+<!-- output --><t>20210216_A01_8591824038505_1</t>
+<xsl:template match="/">
+    <t><xsl:value-of select='replace(., "^(.*?)_(.*?)_(.*?)_(.*?)$", "$1_$2_$3_1")'/></t>
+</xsl:template>
+```
+
+> [string-replace-all](https://stackoverflow.com/a/10528912/5081877)
+
+```xml
+<!-- XML -->
+<temp>
+  <t>20210216_A01_8591824038505_ CODE)</t>
+  <version>1</version>
+</temp>
+<!--  XML Transformed -->
+<code>20210216_A01_8591824038505_1</code>
+
+<!-- XSL -->
+<xsl:template match="/temp">
+
+<xsl:variable name="strVal" select="t/text()" />
+<xsl:variable name="replaceCompare" select="' CODE)'" />
+<xsl:variable name="replaceWithStr" select="version/text()" />
+
+<xsl:variable name="myVariable ">
+  <xsl:call-template name="string-replace-all">
+    <xsl:with-param name="text" select="$strVal" />
+    <xsl:with-param name="replace" select="$replaceCompare" />
+    <xsl:with-param name="by" select="$replaceWithStr" />
+  </xsl:call-template>
+</xsl:variable>
+
+<code> <xsl:value-of select="$myVariable" /> </code>
+
+</xsl:template>
+
+
+<xsl:template name="string-replace-all">
+  <xsl:param name="text" />
+  <xsl:param name="replace" />
+  <xsl:param name="by" />
+  <xsl:choose>
+    <xsl:when test="contains($text, $replace)">
+      <xsl:value-of select="substring-before($text,$replace)" />
+      <xsl:value-of select="$by" />
+      <xsl:call-template name="string-replace-all">
+        <xsl:with-param name="text" select="substring-after($text,$replace)" />
+        <xsl:with-param name="replace" select="$replace" />
+        <xsl:with-param name="by" select="$by" />
+      </xsl:call-template>
+    </xsl:when>
+    <xsl:otherwise>
+      <xsl:value-of select="$text" />
+    </xsl:otherwise>
+  </xsl:choose>
+</xsl:template>
+```
+
+> [substring-before-last](https://stackoverflow.com/a/1119666/5081877) `image_thumbnail.jpg`
