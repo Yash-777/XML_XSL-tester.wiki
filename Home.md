@@ -145,13 +145,14 @@ boolean starts-with(string, string)
 </xsl:template>
 <xsl:template match="ver">
 <version>
+<xsl:variable name="versionCheck" select="id/text()" />
 <xsl:variable name="versionCode" select="version/text()" />
   <xsl:choose>
-    <xsl:when test="(substring-after(id/text(),'_')) = ' CODE)'">
-      <code> <xsl:value-of select="concat(substring-before(id/text(),'_'), concat('_', $versionCode))" /> </code>
+    <xsl:when test="(substring-after($versionCheck,'_')) = ' CODE)'">
+      <code> <xsl:value-of select="concat(substring-before($versionCheck,'_'), concat('_', $versionCode))" /> </code>
     </xsl:when>
     <xsl:otherwise>
-      <code> <xsl:value-of select="id/text()" /> </code>
+      <code> <xsl:value-of select="$versionCheck" /> </code>
     </xsl:otherwise>
   </xsl:choose>
 </version>
