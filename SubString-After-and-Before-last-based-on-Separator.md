@@ -87,22 +87,16 @@ xsl transformer:
 
 ----
 
-output:
+output: [online](http://xsltransform.net/bFum1Q9/1)
 ```xml
 <?xml version="1.0" encoding="utf-8"?>XSLT : https://stackoverflow.com/questions/3067113/xslt-string-replace<p>image.2horses.jpg-png.xml<br/>
    <before>image</before>
    <after>2horses.jpg.png.xml</after>
 </p>
 <br/>before and after Last:<br/>
-<p>
-   <beforeLast>image.2horses.jpg-png</beforeLast>
-</p>
-<p>
-   <afterLast>xml</afterLast>
-</p>
-<p>
-   <BeforeAfterLast/>
-</p>
+<p>   <beforeLast>image.2horses.jpg-png</beforeLast></p>
+<p>   <afterLast>xml</afterLast>   </p>
+<p>   <BeforeAfterLast/>        </p>
 ```
 
 ```xml
