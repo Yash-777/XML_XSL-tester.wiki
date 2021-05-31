@@ -270,3 +270,26 @@ Transformed XML:
   <sameDay> true </sameDay>
 </Employee>
 ```
+
+---
+
+```xml
+XML:
+<Domain v="" codingScheme=""/>
+<Domain v="" codingScheme="A01"/>
+XSLT:
+<xsl:if test="(Domain/@codingScheme != '')"> <!-- not(Domain/@codingScheme = '') -->
+    <domain.mRID>
+        <xsl:attribute name="codingScheme">
+            <xsl:value-of select="Domain/@codingScheme" />
+        </xsl:attribute>
+        <xsl:value-of select="Domain/@v" />
+    </domain.mRID>
+</xsl:if>
+<xsl:if test="(Domain/@codingScheme = '')">
+    <domain.mRID codingScheme="A01">Domain_Code</domain.mRID>
+</xsl:if>
+Output XML:
+<domain.mRID codingScheme="A01">Domain_Code</domain.mRID>
+<domain.mRID codingScheme="A01"/>
+```
